@@ -26,6 +26,8 @@ Usage:
     bin/social-post auth linkedin
     bin/social-post auth linkedin-token   # finish setup from a token made with LinkedIn's token generator
     bin/social-post check                 # test each platform's login without posting
+    bin/social-post comment <post.md> "text" [--only bluesky,linkedin] [--yes]
+                                          # reply under the already-posted links in the post's `social:` front matter
 
 `standalone` posts drafts that are not tied to a blog post (e.g. an event announcement), with an
 image attached to the post itself and optional replies threaded under it on X and Bluesky:
@@ -613,6 +615,65 @@ def check_connections():
         print(f"[{p}] OK ({who})" if ok else f"[{p}] FAILED ({r.status_code}): {r.text[:200]}")
 
 
+# ---------------------------------------------------------------- comments on posted links
+
+def bsky_comment(creds, link, text):
+    """ Reply under a posted Bluesky link (https://bsky.app/profile/<handle>/post/<rkey>). """
+    s = bsky_session(creds["bluesky"])
+    rkey = link.rstrip("/").rsplit("/", 1)[-1]
+    rec = check(requests.get(f"{s['pds']}/xrpc/com.atproto.repo.getRecord", headers=s["headers"],
+                             params={"repo": s["did"], "collection": "app.bsky.feed.post", "rkey": rkey}),
+                "Bluesky lookup")
+    parent = {"uri": rec["uri"], "cid": rec["cid"]}
+    root = (rec.get("value") or {}).get("reply", {}).get("root", parent)
+    return bsky_link(creds, bsky_create(s, text, reply={"root": root, "parent": parent}))
+
+
+def linkedin_comment(creds, link, text):
+    """ Comment on a posted LinkedIn link (https://www.linkedin.com/feed/update/<urn>/). """
+    c, headers = linkedin_creds(creds)
+    urn = re.search(r"(urn:li:\w+:\d+)", link).group(1)
+    r = requests.post(f"https://api.linkedin.com/rest/socialActions/{urllib.parse.quote(urn, safe='')}/comments",
+                      headers=headers, json={"actor": c["person_urn"], "object": urn, "message": {"text": text}})
+    if r.status_code == 403:  # comments need LinkedIn's partner-only Community Management API
+        print(f"[linkedin] LinkedIn does not let this app comment (403); add the comment by hand: {link}")
+        return None
+    if r.status_code not in (200, 201):
+        sys.exit(f"LinkedIn comment failed ({r.status_code}): {r.text}")
+    return link
+
+
+COMMENTERS = {"bluesky": bsky_comment, "linkedin": linkedin_comment}
+
+
+def main_comment(argv):
+    ap = argparse.ArgumentParser(prog="social-post comment",
+                                 description="Comment under a post's already-posted social links.")
+    ap.add_argument("post", type=Path)
+    ap.add_argument("text")
+    ap.add_argument("--only", help="comma-separated subset of: " + ",".join(COMMENTERS))
+    ap.add_argument("--yes", action="store_true", help="skip the per-platform confirmation")
+    args = ap.parse_args(argv)
+    _, front = load_post(args.post.resolve())
+    links = front.get("social") or {}
+    creds = load_creds()
+    for p in (args.only.split(",") if args.only else list(COMMENTERS)):
+        if p not in COMMENTERS:
+            print(f"[{p}] commenting is not supported")
+            continue
+        if p not in links:
+            print(f"[{p}] not posted yet (no social.{p} link)")
+            continue
+        n = len(args.text)
+        if n > LIMITS[p]:
+            sys.exit(f"[{p}] comment too long: {n}/{LIMITS[p]}")
+        if not args.yes and input(f"\nComment on {links[p]}? [y/N] ").strip().lower() != "y":
+            continue
+        done = COMMENTERS[p](creds, links[p], args.text)
+        if done:
+            print(f"[{p}] commented: {done}")
+
+
 # ---------------------------------------------------------------- main
 
 POSTERS = {"twitter": post_twitter, "bluesky": post_bluesky, "linkedin": post_linkedin}
@@ -627,6 +688,8 @@ def main():
         return check_connections()
     if sys.argv[1:2] == ["standalone"]:
         return main_standalone(sys.argv[2:])
+    if sys.argv[1:2] == ["comment"]:
+        return main_comment(sys.argv[2:])
 
     ap = argparse.ArgumentParser(description="Post a blog post's social drafts.")
     ap.add_argument("post", type=Path)
