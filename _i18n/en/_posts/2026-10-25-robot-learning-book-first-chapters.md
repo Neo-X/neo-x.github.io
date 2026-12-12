@@ -17,6 +17,7 @@ type: Article
 titleShort: Robot Learning Book
 cover: <img width="70%" src="/assets/projects/robot-learning-book/morphology-task-grid.svg" alt="The tasks-by-morphologies grid. Rows are robot bodies (aerial, quadruped, humanoid), columns are tasks (clean, assemble, search). Data covers single cells, and a generalist robot policy should perform well across the full grid.">
 social:
+   twitter: https://x.com/GlenBerseth/status/2114411557715083585
    linkedin: https://www.linkedin.com/feed/update/urn:li:share:7520173421649895424/
    bluesky: https://bsky.app/profile/glenberseth.bsky.social/post/3myppxx3jyy22
 ---

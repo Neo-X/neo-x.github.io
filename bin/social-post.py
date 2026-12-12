@@ -162,7 +162,9 @@ def cover_image(front):
 def record_social(path, platform, link):
     """Add `social: {platform: link}` to the post's front matter without reformatting it."""
     text = path.read_text()
-    end = text.index("\n---\n", 4)
+    if not text.startswith("---\n"):  # standalone drafts files may have no front matter yet
+        text = "---\n---\n" + text
+    end = text.index("\n---\n", 0)
     front = text[:end]
     if re.search(r"^social:\s*$", front, re.M):
         front = re.sub(r"^social:\s*$", f"social:\n   {platform}: {link}", front, count=1, flags=re.M)
@@ -366,8 +368,9 @@ def linkedin_post(c, headers, text, content):
     body = {"author": c["person_urn"], "commentary": linkedin_text(text), "visibility": "PUBLIC",
             "distribution": {"feedDistribution": "MAIN_FEED", "targetEntities": [],
                              "thirdPartyDistributionChannels": []},
-            "content": content,
             "lifecycleState": "PUBLISHED", "isReshareDisabledByAuthor": False}
+    if content:  # a text-only post must omit `content` entirely
+        body["content"] = content
     r = requests.post("https://api.linkedin.com/rest/posts", headers=headers, json=body)
     if r.status_code != 201:
         sys.exit(f"LinkedIn post failed ({r.status_code}): {r.text}")

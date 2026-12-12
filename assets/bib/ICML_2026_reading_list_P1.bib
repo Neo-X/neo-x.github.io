@@ -1,0 +1,453 @@
+@inproceedings{icml2026_structured_39,
+  title = {{Structured 4D Latent Predictive Model for Robot Planning}},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://openreview.net/forum?id=aXAgpGfHGc},
+  keywords = {ICML2026, ICML2026-P1, World Models},
+  note = {ICML poster: https://icml.cc/virtual/2026/poster/63054. OpenReview: https://openreview.net/forum?id=aXAgpGfHGc. Reading-list tier P1.}
+}
+@inproceedings{icml2026_learning_40,
+  title = {{Learning Latent Action World Models In The Wild}},
+  author = {Garrido, Quentin and Nagarajan, Tushar and Terver, Basile and Ballas, Nicolas and LeCun, Yann and Rabbat, Michael},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://arxiv.org/abs/2601.05230},
+  eprint = {2601.05230},
+  archiveprefix = {arXiv},
+  abstract = {Agents capable of reasoning and planning in the real world require the ability of predicting the consequences of their actions. While world models possess this capability, they most often require action labels, that can be complex to obtain at scale. This motivates the learning of latent action models, that can learn an action space from videos alone. Our work addresses the problem of learning latent actions world models on in-the-wild videos, expanding the scope of existing works that focus on simple robotics simulations, video games, or manipulation data. While this allows us to capture richer actions, it also introduces challenges stemming from the video diversity, such as environmental noise, or the lack of a common embodiment across videos. To address some of the challenges, we discuss properties that actions should follow as well as relevant architectural choices and evaluations. We find that continuous, but constrained, latent actions are able to capture the complexity of actions from in-the-wild videos, something that the common vector quantization does not. We for example find that changes in the environment coming from agents, such as humans entering the room, can be transferred across videos. This highlights the capability of learning actions that are specific to in-the-wild videos. In the absence of a common embodiment across videos, we are mainly able to learn latent actions that become localized in space, relative to the camera. Nonetheless, we are able to train a controller that maps known actions to latent ones, allowing us to use latent actions as a universal interface and solve planning tasks with our world model with similar performance as action-conditioned baselines. Our analyses and experiments provide a step towards scaling latent action models to the real world.},
+  keywords = {ICML2026, ICML2026-P1, World Models},
+  note = {ICML poster: https://icml.cc/virtual/2026/poster/65056. OpenReview: https://openreview.net/forum?id=HDf5semiaB. Reading-list tier P1.}
+}
+@inproceedings{icml2026_vectorworld_41,
+  title = {{VectorWorld: Efficient Streaming World Model via Diffusion Flow on Vector Graphs}},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://openreview.net/forum?id=yTEEiE3YtD},
+  keywords = {ICML2026, ICML2026-P1, World Models},
+  note = {ICML poster: https://icml.cc/virtual/2026/poster/60617. OpenReview: https://openreview.net/forum?id=yTEEiE3YtD. Reading-list tier P1.}
+}
+@inproceedings{icml2026_convergent_42,
+  title = {{Convergent World Representations and Divergent Tasks}},
+  author = {Park, Core Francisco},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://arxiv.org/abs/2602.00533},
+  eprint = {2602.00533},
+  archiveprefix = {arXiv},
+  abstract = {While neural representations are central to modern deep learning, the conditions governing their geometry and their roles in downstream adaptability remain poorly understood. We develop a framework clearly separating the underlying world, the data generation process and the resulting model representations to study these questions in a controlled setup. 5,075 city coordinates define the world and 7 geometric tasks generate the training data for autoregressive training. We find that different tasks give rise to qualitatively and quantitatively distinct world representation geometries. However, multi-task training drives convergence of world representations: models trained on non-overlapping tasks develop aligned geometric representations, providing controlled evidence for the Multitask Scaling Hypothesis of the Platonic Representation Hypothesis. To study adaptation, we pretrain models on all tasks, then test whether new entities (cities) can be consistently integrated into the representation space via fine-tuning. Surprisingly, we find that despite multi-task pretraining, some tasks, which we call divergent, actively harm the representational integration of new entities and harm generalization. Our results show that training on multiple relational tasks reliably produces convergent world representations, but lurking divergent tasks can catastrophically harm new entity integration via fine-tuning.},
+  keywords = {ICML2026, ICML2026-P1, World Models},
+  note = {ICML poster: https://icml.cc/virtual/2026/poster/63211. OpenReview: https://openreview.net/forum?id=Z4PjCncxzz. Reading-list tier P1.}
+}
+@inproceedings{icml2026_dworldeval_43,
+  title = {{Scaling Real-World Robot Policy Evaluation via Discrete Diffusion World Model}},
+  author = {Li, Yaxuan and Zhou, Zhongyi and Chen, Yefei and Xue, Yaokai and Zhu, Yichen},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://arxiv.org/abs/2604.22152},
+  eprint = {2604.22152},
+  archiveprefix = {arXiv},
+  abstract = {Evaluating robotics policies across thousands of environments and thousands of tasks is infeasible with existing approaches. This motivates the need for a new methodology for scalable robotics policy evaluation. In this paper, we propose dWorldEval, which uses a discrete diffusion world model as a scalable evaluation proxy for robotics policies. Specifically, dWorldEval maps all modalities - including vision, language, and robotic actions - into a unified token space, modeling them via a single transformer-based denoising network. In this paper, we propose dWorldEval, using a discrete diffusion world model as a scalable evaluation proxy for robotics policy. Specifically, it maps all modalities, including vision, language, and robotics action into a unified token space, then denoises them with a single transformer network. Building on this architecture, we employ a sparse keyframe memory to maintain spatiotemporal consistency. We also introduce a progress token that indicates the degree of task completion. At inference, the model jointly predicts future observations and progress token, allowing automatically determine success when the progress reaches 1. Extensive experiments demonstrate that dWorldEval significantly outperforms previous approaches, i.e., WorldEval, Ctrl-World, and WorldGym, on LIBERO, RoboTwin, and multiple real-robot tasks. It paves the way for a new architectural paradigm in building world simulators for robotics evaluation at scale.},
+  keywords = {ICML2026, ICML2026-P1, World Models},
+  note = {Spotlight. ICML poster: https://icml.cc/virtual/2026/poster/65898. Reading-list tier P1.}
+}
+@inproceedings{icml2026_bitrajdiff_44,
+  title = {{BiTrajDiff: Bidirectional Trajectory Generation with Diffusion Models for Offline Reinforcement Learning}},
+  author = {Qing, Yunpeng and Chi, Yixiao and Chen, Shuo and Liu, Shunyu and Zhou, Kexuan and Lin, Sixu and Liu, Litao and Zou, Changqing},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://arxiv.org/abs/2506.05762},
+  eprint = {2506.05762},
+  archiveprefix = {arXiv},
+  abstract = {Recent advances in offline Reinforcement Learning (RL) have proven that effective policy learning can benefit from imposing conservative constraints on pre-collected datasets. However, such static datasets often exhibit distribution bias, resulting in limited generalizability. To address this limitation, a straightforward solution is data augmentation (DA), which leverages generative models to enrich data distribution. Despite the promising results, current DA techniques focus solely on reconstructing future trajectories from given states, while ignoring the exploration of history transitions that reach them. This single-direction paradigm inevitably hinders the discovery of diverse behavior patterns, especially those leading to critical states that may have yielded high-reward outcomes. In this work, we introduce Bidirectional Trajectory Diffusion (BiTrajDiff), a novel DA framework for offline RL that models both future and history trajectories from any intermediate states. Specifically, we decompose the trajectory generation task into two independent yet complementary diffusion processes: one generating forward trajectories to predict future dynamics, and the other generating backward trajectories to trace essential history transitions.BiTrajDiff can efficiently leverage critical states as anchors to expand into potentially valuable yet underexplored regions of the state space, thereby facilitating dataset diversity. Extensive experiments on the D4RL benchmark suite demonstrate that BiTrajDiff achieves superior performance compared to other advanced DA methods across various offline RL backbones.},
+  keywords = {ICML2026, ICML2026-P1, Offline RL},
+  note = {ICML poster: https://icml.cc/virtual/2026/poster/63499. OpenReview: https://openreview.net/forum?id=We5wZLUkF5. Reading-list tier P1.}
+}
+@inproceedings{icml2026_vipo_45,
+  title = {{VIPO: Value Function Inconsistency Penalized Offline Reinforcement Learning}},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://openreview.net/forum?id=XAZdspeB5d},
+  keywords = {ICML2026, ICML2026-P1, Offline RL},
+  note = {ICML poster: https://icml.cc/virtual/2026/poster/63445. OpenReview: https://openreview.net/forum?id=XAZdspeB5d. Reading-list tier P1.}
+}
+@inproceedings{icml2026_fast_46,
+  title = {{Fast and Highly Expressive Policy Learning for Offline Reinforcement Learning via Bootstrapped Flow Q-Learning}},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://openreview.net/forum?id=2rGr38p5az},
+  keywords = {ICML2026, ICML2026-P1, Offline RL},
+  note = {ICML poster: https://icml.cc/virtual/2026/poster/66531. OpenReview: https://openreview.net/forum?id=2rGr38p5az. Reading-list tier P1.}
+}
+@inproceedings{icml2026_offline_47,
+  title = {{Offline Reinforcement Learning with Generative Trajectory Policies}},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://openreview.net/forum?id=LpqtiYpHzn},
+  keywords = {ICML2026, ICML2026-P1, Offline RL},
+  note = {ICML poster: https://icml.cc/virtual/2026/poster/64599. OpenReview: https://openreview.net/forum?id=LpqtiYpHzn. Reading-list tier P1.}
+}
+@inproceedings{icml2026_offline_48,
+  title = {{Offline Reinforcement Learning with Universal Horizon Models}},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://openreview.net/forum?id=GFmJ5XcGWl},
+  keywords = {ICML2026, ICML2026-P1, Offline RL},
+  note = {ICML poster: https://icml.cc/virtual/2026/poster/65156. OpenReview: https://openreview.net/forum?id=GFmJ5XcGWl. Reading-list tier P1.}
+}
+@inproceedings{icml2026_compositional_49,
+  title = {{Compositional Transduction with Latent Analogies for Offline Goal-Conditioned Reinforcement Learning}},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://openreview.net/forum?id=OjXimqfwlX},
+  keywords = {ICML2026, ICML2026-P1, Offline RL},
+  note = {ICML poster: https://icml.cc/virtual/2026/poster/64324. OpenReview: https://openreview.net/forum?id=OjXimqfwlX. Reading-list tier P1.}
+}
+@inproceedings{icml2026_reward_50,
+  title = {{Reward-Preserving Counterfactual State Editing for Offline Reinforcement Learning}},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://openreview.net/forum?id=6D3IJpBGBW},
+  keywords = {ICML2026, ICML2026-P1, Offline RL},
+  note = {ICML poster: https://icml.cc/virtual/2026/poster/66163. OpenReview: https://openreview.net/forum?id=6D3IJpBGBW. Reading-list tier P1.}
+}
+@inproceedings{icml2026_smac_51,
+  title = {{SMAC: Score-Matched Actor-Critics for Robust Offline-to-Online Transfer}},
+  author = {de Lara, Nathan Samuel and Shkurti, Florian},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://arxiv.org/abs/2602.17632},
+  eprint = {2602.17632},
+  archiveprefix = {arXiv},
+  abstract = {Modern offline Reinforcement Learning (RL) methods find performant actor-critics, however, fine-tuning these actor-critics online with value-based RL algorithms typically causes immediate drops in performance. We provide evidence consistent with the hypothesis that, in the loss landscape, offline maxima for prior algorithms and online maxima are separated by low-performance valleys that gradient-based fine-tuning traverses. Following this, we present Score Matched Actor-Critic (SMAC), an offline RL method designed to learn actor-critics that transition to online value-based RL algorithms with no drop in performance. SMAC avoids valleys between offline and online maxima by regularizing the Q-function during the offline phase to respect a first-order derivative equality between the score of the policy and action-gradient of the Q-function. We experimentally demonstrate that SMAC converges to offline maxima that are connected to better online maxima via paths with monotonically increasing reward found by first-order optimization. SMAC achieves smooth transfer to Soft Actor-Critic and TD3 in 6/6 D4RL tasks. In 4/6 environments, it reduces regret by 34-58% over the best baseline.},
+  keywords = {ICML2026, ICML2026-P1, Offline RL},
+  note = {ICML poster: https://icml.cc/virtual/2026/poster/64368. OpenReview: https://openreview.net/forum?id=OJSCaDIIJK. Reading-list tier P1.}
+}
+@inproceedings{icml2026_distillation_52,
+  title = {{Distillation Models are Good Samplers for Diffusion Reinforcement Learning}},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://openreview.net/forum?id=VkMWujvv2c},
+  keywords = {ICML2026, ICML2026-P1, Diffusion RL},
+  note = {ICML poster: https://icml.cc/virtual/2026/poster/63591. OpenReview: https://openreview.net/forum?id=VkMWujvv2c. Reading-list tier P1.}
+}
+@inproceedings{icml2026_advantage_53,
+  title = {{Advantage Weighted Matching: Aligning RL with Pretraining in Diffusion Models}},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://openreview.net/forum?id=nLY2pOYBrJ},
+  keywords = {ICML2026, ICML2026-P1, Diffusion RL},
+  note = {ICML poster: https://icml.cc/virtual/2026/poster/61737. OpenReview: https://openreview.net/forum?id=nLY2pOYBrJ. Reading-list tier P1.}
+}
+@inproceedings{icml2026_reverse_54,
+  title = {{Reverse Flow Matching: A Unified Framework for Online Reinforcement Learning with Diffusion and Flow Policies}},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://openreview.net/forum?id=vUpEe4yd1T},
+  keywords = {ICML2026, ICML2026-P1, Diffusion RL},
+  note = {ICML poster: https://icml.cc/virtual/2026/poster/60898. OpenReview: https://openreview.net/forum?id=vUpEe4yd1T. Reading-list tier P1.}
+}
+@inproceedings{icml2026_trust_55,
+  title = {{Trust-Region Diffusion Policies for Massively Parallel On-Policy RL}},
+  author = {Le, Huy and Celik, Onur and Blessing, Denis and Hoang, Tai and Voelcker, Claas A and Brunnbauer, Axel and Richter, Felix and Volpp, Michael and Neumann, Gerhard},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://arxiv.org/abs/2606.15260},
+  eprint = {2606.15260},
+  archiveprefix = {arXiv},
+  abstract = {Reinforcement learning with massively parallel simulations has become a standard framework for developing robust, deployable policies; however, most existing approaches still rely on simple Gaussian policy parameterizations. Diffusion models provide a more expressive policy class and have shown strong performance on challenging control problems, yet most diffusion-based RL methods are designed for offline or off-policy training. In this work, we ask whether diffusion policies can be trained effectively in the massively parallel, on-policy regime. To this end, we introduce Trust-region Diffusion Policies (TruDi), which enables diffusion policies for on-policy RL with massively parallel simulations. This setting is particularly challenging because the data distribution changes quickly across updates, making stable training with complex policies difficult. TruDi addresses this by integrating a trust-region optimization rule to enforce a KL-divergence constraint over the entire diffusion trajectory. Empirically, we evaluate TruDi on a diverse set of 4 massively parallel RL benchmarks comprising a total of 73 tasks. Across these tasks, TruDi consistently outperforms or is on-par with strong baselines on standard tasks and achieves clear gains on more challenging humanoid control tasks, establishing a strong new baseline for massively parallel on-policy RL.},
+  keywords = {ICML2026, ICML2026-P1, Diffusion RL},
+  note = {ICML poster: https://icml.cc/virtual/2026/poster/61866. OpenReview: https://openreview.net/forum?id=mGu2fs7kJt. Reading-list tier P1.}
+}
+@inproceedings{icml2026_distributionally_56,
+  title = {{Distributionally Robust Reinforcement Learning from Human Feedback}},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://openreview.net/forum?id=6GeYRoYKWP},
+  keywords = {ICML2026, ICML2026-P1, Safe/Robust RL},
+  note = {ICML poster: https://icml.cc/virtual/2026/poster/66158. OpenReview: https://openreview.net/forum?id=6GeYRoYKWP. Reading-list tier P1.}
+}
+@inproceedings{icml2026_cspo_57,
+  title = {{CSPO: Constraint-Sensitive Policy Optimization for Safe Reinforcement Learning}},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://openreview.net/forum?id=3ySR3TCMRP},
+  keywords = {ICML2026, ICML2026-P1, Safe/Robust RL},
+  note = {ICML poster: https://icml.cc/virtual/2026/poster/66410. OpenReview: https://openreview.net/forum?id=3ySR3TCMRP. Reading-list tier P1.}
+}
+@article{icml2026_robust_58,
+  title = {{Robust Reinforcement Learning in a Sample-Efficient Setting}},
+  year = {2026},
+  journal = {Transactions on Machine Learning Research},
+  url = {https://icml.cc/virtual/2026/poster/68794},
+  keywords = {ICML2026, ICML2026-P1, Safe/Robust RL},
+  note = {TMLR paper presented at ICML 2026. ICML poster: https://icml.cc/virtual/2026/poster/68794. Reading-list tier P1.}
+}
+@inproceedings{icml2026_model_59,
+  title = {{Model-Free Robust Average-Reward Reinforcement Learning with Sample Complexity Analysis}},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://openreview.net/forum?id=GMIHHrJ6Wp},
+  keywords = {ICML2026, ICML2026-P1, Safe/Robust RL},
+  note = {ICML poster: https://icml.cc/virtual/2026/poster/65147. OpenReview: https://openreview.net/forum?id=GMIHHrJ6Wp. Reading-list tier P1.}
+}
+@article{icml2026_mirror_60,
+  title = {{Mirror Descent Policy Optimisation for Robust Constrained Markov Decision Processes}},
+  year = {2026},
+  journal = {Transactions on Machine Learning Research},
+  url = {https://icml.cc/virtual/2026/poster/68816},
+  keywords = {ICML2026, ICML2026-P1, Safe/Robust RL},
+  note = {TMLR paper presented at ICML 2026. ICML poster: https://icml.cc/virtual/2026/poster/68816. Reading-list tier P1.}
+}
+@inproceedings{icml2026_saber_61,
+  title = {{SABER: Continual Learning with Representation Conflict Management}},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://openreview.net/forum?id=N0qnrJEIoy},
+  keywords = {ICML2026, ICML2026-P1, Continual/Meta/Transfer Learning},
+  note = {ICML poster: https://icml.cc/virtual/2026/poster/64493. OpenReview: https://openreview.net/forum?id=N0qnrJEIoy. Reading-list tier P1.}
+}
+@inproceedings{icml2026_counterfactual_62,
+  title = {{Counterfactual Bootstrap for Robust Meta-Reinforcement Learning}},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://openreview.net/forum?id=c4abksRFwY},
+  keywords = {ICML2026, ICML2026-P1, Continual/Meta/Transfer Learning},
+  note = {ICML poster: https://icml.cc/virtual/2026/poster/62901. OpenReview: https://openreview.net/forum?id=c4abksRFwY. Reading-list tier P1.}
+}
+@inproceedings{icml2026_meta_63,
+  title = {{Meta-learning Structure-Preserving Dynamics}},
+  author = {Jing, Cheng and Mudiyanselage, Uvini Balasuriya and Cho, Woojin and Jo, Minju and Gruber, Anthony and Lee, Kookjin},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://arxiv.org/abs/2508.11205},
+  eprint = {2508.11205},
+  archiveprefix = {arXiv},
+  abstract = {Structure-preserving approaches to dynamics discovery have demonstrated great potential for modeling physical systems due to their use of strong inductive biases, which enforce key features such as conservation laws and dissipative behavior. However, these models are typically trained on a per-configuration basis, requiring explicit knowledge of system parameters and costly retraining when these parameters vary. While meta-learning provides a potential remedy, optimization-based approaches can suffer from limited generalizability. Motivated by recent advances in modulation-based learning aimed at mitigating these drawbacks, we systematically investigate the use of modulation techniques in learning conservative dynamical systems. We study a range of existing modulation strategies alongside newly proposed variants, integrating them into a Hamiltonian learning framework without requiring an explicit system parameterization. Through extensive experiments on benchmark problems, we demonstrate that modulation-based meta-learning enables accurate few-shot adaptation, achieving robust generalization across parameter space without compromising the conservation of key invariants responsible for the dynamics.},
+  keywords = {ICML2026, ICML2026-P1, Continual/Meta/Transfer Learning},
+  note = {ICML poster: https://icml.cc/virtual/2026/poster/62073. OpenReview: https://openreview.net/forum?id=k66TZFhUSQ. Reading-list tier P1.}
+}
+@inproceedings{icml2026_dynamics_64,
+  title = {{Dynamics Are Learned, Not Told: Semi-Supervised Discovery of Latent Dynamics Geometries For Zero-Shot Policy Adaptation}},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://openreview.net/forum?id=XQLa5PVQ0D},
+  keywords = {ICML2026, ICML2026-P1, Continual/Meta/Transfer Learning},
+  note = {ICML poster: https://icml.cc/virtual/2026/poster/63406. OpenReview: https://openreview.net/forum?id=XQLa5PVQ0D. Reading-list tier P1.}
+}
+@inproceedings{icml2026_motion_65,
+  title = {{Motion Dynamics Learning for Few-Shot Embodied Adaptation}},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://openreview.net/forum?id=EW7FmahpLs},
+  keywords = {ICML2026, ICML2026-P1, Continual/Meta/Transfer Learning},
+  note = {ICML poster: https://icml.cc/virtual/2026/poster/65344. OpenReview: https://openreview.net/forum?id=EW7FmahpLs. Reading-list tier P1.}
+}
+@inproceedings{icml2026_hierarchical_66,
+  title = {{Hierarchical Successor Representation for Robust Transfer}},
+  author = {Yu, Changmin and Lengyel, Máté},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://arxiv.org/abs/2602.12753},
+  eprint = {2602.12753},
+  archiveprefix = {arXiv},
+  abstract = {The successor representation (SR) provides a powerful framework for decoupling predictive dynamics from rewards, enabling rapid generalisation across reward configurations. However, the classical SR is limited by its inherent policy dependence: policies change due to ongoing learning, environmental non-stationarities, and changes in task demands, making established predictive representations obsolete. Furthermore, in topologically complex environments, SRs suffer from spectral diffusion, leading to dense and overlapping features that scale poorly. Here we propose the Hierarchical Successor Representation (HSR) for overcoming these limitations. By incorporating temporal abstractions into the construction of predictive representations, HSR learns stable state features which are robust to task-induced policy changes. Applying non-negative matrix factorisation (NMF) to the HSR yields a sparse, low-rank state representation that facilitates highly sample-efficient transfer to novel tasks in multi-compartmental environments. Further analysis reveals that HSR-NMF discovers interpretable topological structures, providing a policy-agnostic hierarchical map that effectively bridges model-free optimality and model-based flexibility. Beyond providing a useful basis for task-transfer, we show that HSR's temporally extended predictive structure can also be leveraged to drive efficient exploration, effectively scaling to large, procedurally generated environments.},
+  keywords = {ICML2026, ICML2026-P1, Continual/Meta/Transfer Learning},
+  note = {ICML poster: https://icml.cc/virtual/2026/poster/61071. Reading-list tier P1.}
+}
+@inproceedings{icml2026_hierarchical_67,
+  title = {{Hierarchical Policy Learning via Spectral Decomposition}},
+  author = {Cao, Shuxin and Wang, Liquan and Byrnes, Walker and Chen, Yiye and Du, Yilun and Garg, Animesh},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://arxiv.org/abs/2606.29570},
+  eprint = {2606.29570},
+  archiveprefix = {arXiv},
+  abstract = {In this paper, we identify a semantic decomposition in robot action sequences, separating task-level motion intent from execution-level refinements. By analyzing actions in the spectral domain using the discrete cosine transform (DCT), we observe that low-frequency components capture global motion trajectories, while high-frequency components encode precise timing, alignment, and contact behaviors. Motivated by this structure, we propose Causal Spectral Policy (CSP), which models action generation as a causal coarse-to-fine process: coarse motion is predicted from observation and language, and fine corrections are generated conditionally on the realized trajectory. Across simulation and real-world evaluations, CSP consistently outperforms strong baselines on precision-sensitive manipulation tasks. Additionally, we propose human-inspired teleoperation noise injection as a data augmentation method, under which our approach demonstrates strong robustness to noisy demonstrations.},
+  keywords = {ICML2026, ICML2026-P1, Multi-Agent/Hierarchical RL},
+  note = {ICML poster: https://icml.cc/virtual/2026/poster/62283. OpenReview: https://openreview.net/forum?id=hyw7WLPZae. Reading-list tier P1.}
+}
+@inproceedings{icml2026_recurrent_68,
+  title = {{Recurrent Structural Policy Gradient for Partially Observable Mean Field Games}},
+  author = {Wibault, Clarisse and Forkel, Johannes and Towers, Sebastian and Wibault, Tiphaine and Duque, Juan and Whittle, George and Schaab, Andreas and Yang, Yucheng and Wang, Chiyuan and Osborne, Maike and Moll, Benjamin and Foerster, Jakob},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://arxiv.org/abs/2602.20141},
+  eprint = {2602.20141},
+  archiveprefix = {arXiv},
+  abstract = {Mean Field Games (MFGs) provide a principled framework for modelling interactions in large population systems. However, algorithmic progress has been limited since model-free methods are high variance and exact methods scale poorly. Recent Hybrid Structural Methods (HSMs) reduce variance while maintaining tractability by leveraging low-dimensional individual state and action spaces and known transition dynamics to compute the exact expected return conditioned on Monte Carlo rollouts of common noise. However, HSMs have not been extended to partially observable settings. We propose Recurrent Structural Policy Gradient (RSPG), the first history-aware HSM for MFGs with public partial information. RSPG achieves an order-of-magnitude faster convergence than model-free RL methods while learning history-aware behaviour, unlike current HSMs. To facilitate research into MFGs, we also introduce MFAX, our JAX-based framework for MFGs that supports both analytic and sample-based mean-field updates. MFAX and usage examples can be found at https://clarisse-wibault.github.io/rspg/.},
+  keywords = {ICML2026, ICML2026-P1, Multi-Agent/Hierarchical RL},
+  note = {ICML poster: https://icml.cc/virtual/2026/poster/63589. OpenReview: https://openreview.net/forum?id=VkZQThGNgI. Reading-list tier P1.}
+}
+@inproceedings{icml2026_offline_69,
+  title = {{Offline Multi-agent Continual Cooperation via Skill Partition and Reuse}},
+  author = {Xiao, Yuchen and Yuan, Lei and Xue, Ruiqi and Yin, Tieyue and Yu, Yang},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://arxiv.org/abs/2606.25389},
+  eprint = {2606.25389},
+  archiveprefix = {arXiv},
+  abstract = {Extracting skills from multi-agent offline dataset improves learning efficiency via sharing task-invariant coordination skills among tasks. In settings where tasks occur sequentially and the space of skills grows exponentially, existing approaches that rely on heuristically designed and fixed-sized skill libraries struggle to resolve the problem of distributional shift and interference, facing catastrophic forgetting and plasticity loss. To address this problem and endow agents with the ability to continually discover and reuse coordination skills in open-environment, we propose COMAD, a principled framework for Continual Offline Multi-agent Skill Discovery via Skill Partition and Reuse. We first discover skills from mixed multi-agent behavior data with an auto-encoder to transform coordination knowledge into reusable coordination skills. Then we construct a skill-augmented policy learning objective with multi-head architectures, explicitly guiding the advantage function with reusable skills identified via a density-based reusability estimator. Theoretical analysis shows our method approximates the optimum of a continual skill discovery problem. Empirical results across diverse MARL benchmarks show that COMAD continually expands its skill library to mitigate interference, achieving superior forward and backward transfer for task streams compared to multiple baselines.},
+  keywords = {ICML2026, ICML2026-P1, Multi-Agent/Hierarchical RL},
+  note = {ICML poster: https://icml.cc/virtual/2026/poster/66211. OpenReview: https://openreview.net/forum?id=5kteupXJ7B. Reading-list tier P1.}
+}
+@inproceedings{icml2026_provably_70,
+  title = {{Provably Convergent Actor-Critic in Risk-averse MARL}},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://openreview.net/forum?id=NpguYNGrG2},
+  keywords = {ICML2026, ICML2026-P1, Multi-Agent/Hierarchical RL},
+  note = {ICML poster: https://icml.cc/virtual/2026/poster/64418. OpenReview: https://openreview.net/forum?id=NpguYNGrG2. Reading-list tier P1.}
+}
+@inproceedings{icml2026_hypole_71,
+  title = {{HyPOLE: Hyperproperty-Guided Multi-Agent Reinforcement Learning under Partial Observation}},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://openreview.net/forum?id=EVoPYB6ss3},
+  keywords = {ICML2026, ICML2026-P1, Multi-Agent/Hierarchical RL},
+  note = {ICML poster: https://icml.cc/virtual/2026/poster/65345. OpenReview: https://openreview.net/forum?id=EVoPYB6ss3. Reading-list tier P1.}
+}
+@inproceedings{icml2026_factored_72,
+  title = {{Factored Value Functions for Graph-Based Multi-Agent Reinforcement Learning}},
+  author = {Rashwan, Ahmed and Briggs, Keith and Budd, Chris and Kreusser, Lisa},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://arxiv.org/abs/2601.11401},
+  eprint = {2601.11401},
+  archiveprefix = {arXiv},
+  abstract = {Credit assignment is a core challenge in multi-agent reinforcement learning (MARL), especially in large-scale systems with structured, local interactions. Graph-based Markov decision processes (GMDPs) capture such settings via an influence graph, but standard critics are poorly aligned with this structure: global value functions provide weak per-agent learning signals, while existing local constructions can be difficult to estimate and ill-behaved in infinite-horizon settings. We introduce the Diffusion Value Function (DVF), a factored value function for GMDPs that assigns to each agent a value component by diffusing rewards over the influence graph with temporal discounting and spatial attenuation. We show that DVF is well-defined, admits a Bellman fixed point, and decomposes the global discounted value via an averaging property. DVF can be used as a drop-in critic in standard RL algorithms and estimated scalably with graph neural networks. Building on DVF, we propose Diffusion A2C (DA2C) and a sparse message-passing actor, Learned DropEdge GNN (LD-GNN), for learning decentralised algorithms under communication costs. Across the firefighting benchmark and three distributed computation tasks (vector graph colouring and two transmit power optimisation problems), DA2C consistently outperforms local and global critic baselines, improving average reward by up to 11%.},
+  keywords = {ICML2026, ICML2026-P1, Multi-Agent/Hierarchical RL},
+  note = {ICML poster: https://icml.cc/virtual/2026/poster/62462. Reading-list tier P1.}
+}
+@inproceedings{icml2026_teamtr_73,
+  title = {{TeamTR: Trust-Region Fine-Tuning for Multi-Agent LLM Coordination}},
+  author = {Xie, Yi and Liu, Siao and Fan, Falong and Yao, Yuanqi and Zhao, Yue and Liu, Bo},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://arxiv.org/abs/2605.15207},
+  eprint = {2605.15207},
+  archiveprefix = {arXiv},
+  abstract = {Multi-agent LLM systems have shown promise for complex reasoning, yet recent evaluations reveal they often underperform single-model baselines. We identify a structural failure mode in sequential fine-tuning of shared-context teams: updating one agent shifts the team's context distribution, and when subsequent updates are evaluated on cached rollouts, this mismatch compounds. We formalize this as the compounding occupancy shift and prove that stale-occupancy evaluation incurs a penalty that scales quadratically with the number of agents. In contrast, intermediate-occupancy evaluation reduces this to linear scaling. We propose TeamTR, a trust-region framework that resamples trajectories after each component update and enforces per-agent divergence control, yielding rigorous per-update and per-stage improvement lower bounds. Experiments show that TeamTR outperforms single-agent and sequential baselines with 7.1% on average, mitigates coordination regressions, and supports plug-and-play component replacement. Code is available at https://github.com/Yydc/TeamTR.},
+  keywords = {ICML2026, ICML2026-P1, Multi-Agent/Hierarchical RL},
+  note = {ICML poster: https://icml.cc/virtual/2026/poster/64955. Reading-list tier P1.}
+}
+@inproceedings{icml2026_geometry_74,
+  title = {{Geometry-Preserving Orthonormal Initialization for Low-Rank Adaptation in RLVR}},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://openreview.net/forum?id=Xo95FS2GTK},
+  keywords = {ICML2026, ICML2026-P1, Additional},
+  note = {ICML poster: https://icml.cc/virtual/2026/poster/63355. OpenReview: https://openreview.net/forum?id=Xo95FS2GTK. Reading-list tier P1.}
+}
+@inproceedings{icml2026_motion_75,
+  title = {{Motion Attribution for Video Generation}},
+  author = {Wu, Xindi and Paschalidou, Despoina and Gao, Jun and Torralba, Antonio and Leal-Taixé, Laura and Russakovsky, Olga and Fidler, Sanja and Lorraine, Jonathan},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://arxiv.org/abs/2601.08828},
+  eprint = {2601.08828},
+  archiveprefix = {arXiv},
+  abstract = {Despite the rapid progress of video generation models, the role of data in influencing motion is poorly understood. We present Motive (MOTIon attribution for Video gEneration), a motion-centric, gradient-based data attribution framework that scales to modern, large, high-quality video datasets and models. We use this to study which fine-tuning clips improve or degrade temporal dynamics. Motive isolates temporal dynamics from static appearance via motion-weighted loss masks, yielding efficient and scalable motion-specific influence computation. On text-to-video models, Motive identifies clips that strongly affect motion and guides data curation that improves temporal consistency and physical plausibility. With Motive-selected high-influence data, our method improves both motion smoothness and dynamic degree on VBench, achieving a 74.1% human preference win rate compared with the pretrained base model. To our knowledge, this is the first framework to attribute motion rather than visual appearance in video generative models and to use it to curate fine-tuning data.},
+  keywords = {ICML2026, ICML2026-P1, Additional},
+  note = {ICML poster: https://icml.cc/virtual/2026/poster/60542. OpenReview: https://openreview.net/forum?id=zAl9heLw4q. Reading-list tier P1.}
+}
+@inproceedings{icml2026_debate2create_76,
+  title = {{Debate2Create: Robot Co-design via Multi-Agent LLM Debate}},
+  author = {Qiu, Kevin and Cygan, Marek},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://arxiv.org/abs/2510.25850},
+  eprint = {2510.25850},
+  archiveprefix = {arXiv},
+  abstract = {We introduce Debate2Create (D2C), a multi-agent LLM framework that formulates robot co-design as structured, iterative debate grounded in physics-based evaluation. A design agent and control agent engage in a thesis-antithesis-synthesis loop, while criterion-specific LLM judges provide multi-objective feedback to steer exploration. Across five MuJoCo locomotion benchmarks, D2C achieves the highest default-normalized score among the evaluated LLM-based and black-box baselines, with gains up to 3.2x on Ant and nearly 9x on Swimmer. Iterative debate yields 18-35% gains over compute-matched zero-shot generation, and D2C-generated rewards transfer to default morphologies in 4/5 tasks. These results suggest that structured, simulator-grounded multi-agent interaction is a useful mechanism for joint morphology-reward optimization under a fixed-topology, per-candidate-RL protocol. Project page: debate2create.github.io.},
+  keywords = {ICML2026, ICML2026-P1, Additional},
+  note = {ICML poster: https://icml.cc/virtual/2026/poster/66635. OpenReview: https://openreview.net/forum?id=1ufVo73uzD. Reading-list tier P1.}
+}
+@inproceedings{icml2026_gae_77,
+  title = {{GAE: Unleashing Physical Potential of VLM with Generalizable Action Expert}},
+  author = {Liu, Mingyu and Huang, Zheng and Lin, Xiaoyi and Zhu, Muzhi and Zhao, Canyu and Wang, Yating and Zhu, Haoyi and Chen, Hao and Shen, Chunhua},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://arxiv.org/abs/2510.03896},
+  eprint = {2510.03896},
+  archiveprefix = {arXiv},
+  abstract = {Vision-language models demonstrate strong reasoning and planning abilities, yet grounding these predictions into precise robot actions remains a central challenge. Existing Vision-Language-Action methods typically entangle reasoning and action generation, leading to limited generalization. We propose Generalizable Action Expert (GAE), a task-agnostic model that converts sparse geometric plans into dense robot actions. Our approach introduces a sparse geometric interface: the VLM predicts sparse 3D waypoints representing high-level intention, while GAE maps these waypoints together with real-time point cloud observations to continuous action trajectories. GAE is pretrained on a large-scale pointcloud-trajectory dataset comprising 150k trajectories from both simulation and real-world robots. To further improve efficiency and generalization, we introduce an Action Pre-training, Pointcloud Fine-tuning (APPF) scheme that decouples learning action dynamics from geometry grounding. After pretraining, GAE is frozen and reused across downstream tasks, requiring only lightweight fine-tuning of the VLM to produce the sparse interface. Experiments show that our method achieves strong performance and generalization across diverse visual domains, camera viewpoints, and natural language instructions.},
+  keywords = {ICML2026, ICML2026-P1, Additional},
+  note = {ICML poster: https://icml.cc/virtual/2026/poster/66122. OpenReview: https://openreview.net/forum?id=6lq2MGo42H. Reading-list tier P1.}
+}
+@inproceedings{icml2026_eapo_78,
+  title = {{EAPO: Enhancing Policy Optimization with On-Demand Expert Assistance}},
+  author = {Song, Siyao and Ma, Cong and Cheng, Zhihao and Lei, Shiye and Li, Minghao and Zeng, Ying and Tou, Huaixiao and Jia, Kai},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://arxiv.org/abs/2509.23730},
+  eprint = {2509.23730},
+  archiveprefix = {arXiv},
+  abstract = {Large language models (LLMs) have recently advanced in reasoning when optimized with reinforcement learning (RL) under verifiable rewards. Existing methods primarily rely on outcome-based supervision to strengthen internal LLM reasoning, often leading to inefficient exploration and sparse rewards. To mitigate this issue, we propose Expert-Assisted Policy Optimization (EAPO), a novel RL framework that enhances exploration by incorporating multi-turn interactions with external experts during training. Unlike prior methods, where policies reason in isolation, EAPO incentivizes the policy to adaptively determine when and how to consult experts, yielding richer reward signals and more reliable reasoning trajectories. External assistance ultimately internalizes expert knowledge into the policy model, amplifying the model's inherent reasoning capabilities. During evaluation, the policy model has been well-optimized to solve questions independently, producing improved reasoning paths and more accurate solutions. On AIME 2024/2025 and AIMO 2025, EAPO consistently outperforms expert-assisted, expert-distilled, and RL baselines, averaging a 5-point gain over self-exploration RL, and also generalizes to non-math benchmarks, including HumanEval, HLE, GPQA, MMLU, EvalPlus, HotpotQA, and SimpleQA.},
+  keywords = {ICML2026, ICML2026-P1, Additional},
+  note = {ICML poster: https://icml.cc/virtual/2026/poster/61893. OpenReview: https://openreview.net/forum?id=luykjYIvEs. Reading-list tier P1.}
+}
+@inproceedings{icml2026_cap_79,
+  title = {{CaP-X: A Framework for Benchmarking and Improving Coding Agents for Robot Manipulation}},
+  author = {Fu, Letian and Yu, Justin and El-Refai, Karim and Kou, Ethan and Xue, Haoru and Huang, Huang and Xiao, Wenli and Wang, Guanzhi and Niu, Dantong and Li, Fei-Fei and Shi, Guanya and Wu, Jiajun and Sastry, Shankar and Zhu, Yuke and Goldberg, Ken and Fan, Linxi "Jim"},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://arxiv.org/abs/2603.22435},
+  eprint = {2603.22435},
+  archiveprefix = {arXiv},
+  abstract = {"Code-as-Policy" considers how executable code can complement data-intensive Vision-Language-Action (VLA) methods, yet their effectiveness as autonomous controllers for embodied manipulation remains underexplored. We present CaP-X, an open-access framework for systematically studying Code-as-Policy agents in robot manipulation. At its core is CaP-Gym, an interactive environment in which agents control robots by synthesizing and executing programs that compose perception and control primitives. Building on this foundation, CaP-Bench evaluates frontier language and vision-language models across varying levels of abstraction, interaction, and perceptual grounding. Across 12 models, CaP-Bench reveals a consistent trend: performance improves with human-crafted abstractions but degrades as these priors are removed, exposing a dependence on designer scaffolding. At the same time, we observe that this gap can be mitigated through scaling agentic test-time computation--through multi-turn interaction, structured execution feedback, visual differencing, automatic skill synthesis, and ensembled reasoning--substantially improves robustness even when agents operate over low-level primitives. These findings allow us to derive CaP-Agent0, a training-free framework that recovers human-level reliability on several manipulation tasks in simulation and on real embodiments. We further introduce CaP-RL, showing reinforcement learning with verifiable rewards improves success rates and transfers from sim2real with minimal gap. Together, CaP-X provides a principled, open-access platform for advancing embodied coding agents.},
+  keywords = {ICML2026, ICML2026-P1, Additional},
+  note = {ICML poster: https://icml.cc/virtual/2026/poster/66369. Reading-list tier P1.}
+}
+@inproceedings{icml2026_demystifying_80,
+  title = {{Demystifying Action Space Design for Robotic Manipulation Policies}},
+  author = {Feng, Yuchun and Zheng, Jinliang and Wang, Zhihao and Liu, Dongxiu and Li, Jianxiong and Pang, Jiangmiao and Wang, Tai and Zhan, Xianyuan},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://arxiv.org/abs/2602.23408},
+  eprint = {2602.23408},
+  archiveprefix = {arXiv},
+  abstract = {The specification of the action space plays a pivotal role in imitation-based robotic manipulation policy learning, fundamentally shaping the optimization landscape of policy learning. While recent advances have focused heavily on scaling training data and model capacity, the choice of action space remains guided by ad-hoc heuristics or legacy designs, leading to an ambiguous understanding of robotic policy design philosophies. To address this ambiguity, we conducted a large-scale and systematic empirical study, confirming that the action space does have significant and complex impacts on robotic policy learning. We dissect the action design space along temporal and spatial axes, facilitating a structured analysis of how these choices govern both policy learnability and control stability. Based on 13,000+ real-world rollouts on a bimanual robot and evaluation on 500+ trained models over four scenarios, we examine the trade-offs between absolute vs. delta representations, and joint-space vs. task-space parameterizations. Our large-scale results suggest that properly designing the policy to predict delta actions consistently improves performance, while joint-space and task-space representations offer complementary strengths, favoring control stability and generalization, respectively.},
+  keywords = {ICML2026, ICML2026-P1, Additional},
+  note = {ICML poster: https://icml.cc/virtual/2026/poster/65967. Reading-list tier P1.}
+}
+@inproceedings{icml2026_clipping_81,
+  title = {{Clipping Low-Probability Tokens in SFT Yields a Generalizable Initialization for RL}},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://icml.cc/virtual/2026/poster/61171},
+  keywords = {ICML2026, ICML2026-P1, Additional},
+  note = {ICML poster: https://icml.cc/virtual/2026/poster/61171. Reading-list tier P1.}
+}
+@inproceedings{icml2026_tom_82,
+  title = {{TOM-SWE: User Mental Modeling For Software Engineering Agents}},
+  author = {Zhou, Xuhui and Chen, Valerie and Wang, Zora Zhiruo and Neubig, Graham and Sap, Maarten and Wang, Xingyao},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://arxiv.org/abs/2510.21903},
+  eprint = {2510.21903},
+  archiveprefix = {arXiv},
+  abstract = {Recent advances in coding agents have made them capable of planning, editing, running, and testing complex code bases. Despite their growing ability in coding tasks, these systems still struggle to infer and track user intent, especially when instructions are underspecified or context-dependent. To bridge this gap, we introduce ToM-SWE, a dual-agent architecture that pairs a primary software-engineering (SWE) agent with a lightweight theory-of-mind (ToM) partner agent dedicated to modeling the user's mental state. The ToM agent infers user goals, constraints, and preferences from instructions and interaction history, maintains a \textbfpersistent memory of the user, and provides user-related suggestions to the SWE agent. In two software engineering benchmarks (ambiguous SWE-bench and stateful SWE-bench), ToM-SWE improves task success rates and user satisfaction. Notably, on the stateful SWE benchmark, a newly introduced evaluation that provides agents with a user simulator along with previous interaction histories, ToM-SWE achieves a substantially higher task success rate of 59.7\% compared to 18.1\% for OpenHands, a state-of-the-art SWE agent. Furthermore, in a three-week study with professional developers using ToM-SWE in their daily work, participants found it useful 86\% of the time, underscoring the value of stateful user modeling for practical coding agents.},
+  keywords = {ICML2026, ICML2026-P1, Additional},
+  note = {ICML poster: https://icml.cc/virtual/2026/poster/65025. Reading-list tier P1.}
+}
+@inproceedings{icml2026_good_97,
+  title = {{Position: Good Embodied Reward Models Need Bad Behavior Data}},
+  author = {Tian, Ran and Wu, Yilin and Bajcsy, Andrea},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://arxiv.org/abs/2606.01036},
+  eprint = {2606.01036},
+  archiveprefix = {arXiv},
+  abstract = {This position paper argues that to obtain reliable embodied reward models, the community must invest in ``bad'' robot data: failed, suboptimal, error-prone, and even hazardous behaviors. While reward models are central to any foundation model's lifecycle, today's embodied reward models are trained primarily on successful behaviors. We analyze three state-of-the-art embodied reward models and find that they systematically over-reward behaviors that real human evaluators would penalize, including unsafe interactions, poor execution, and shortcut strategies that only superficially satisfy tasks. We attribute these failures to a key data gap: the scarcity of negative embodied data which is costly to collect and often filtered out or withheld in existing robotics datasets. Furthermore, we show that even modest exposure to real bad behavior data can improve alignment with human preferences and reduce costly false positives. We therefore call on the embodied AI community to curate and release their bad robot data, build synthetic bad data generation engines, develop more decentralized physical evaluation systems, and design benchmarks for fine-grained embodied reward model evaluations.},
+  keywords = {ICML2026, ICML2026-P1, Position Papers},
+  note = {ICML poster: https://icml.cc/virtual/2026/poster/67248. Reading-list tier P1.}
+}
+@inproceedings{icml2026_make_98,
+  title = {{Position: Make Planning Research Rigorous Again!}},
+  author = {Michael Katz and Harsha Kokel and Christian Muise and Shirin Sohrabi and Sarath Sreedharan},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  url = {https://icml.cc/virtual/2026/poster/67244},
+  keywords = {ICML2026, ICML2026-P1, Position Papers},
+  note = {ICML poster: https://icml.cc/virtual/2026/poster/67244. Reading-list tier P1.}
+}

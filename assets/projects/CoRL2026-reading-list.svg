@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Funnel: 687 papers accepted at CoRL 2026, 101 on the reading list, split into 26 must read, 45 should read and 30 nice to read">
+  <title>CoRL 2026 Reading List</title>
+  <desc>Bar widths are proportional to paper counts. The 101 papers on the list are expanded below by priority tier.</desc>
+
+  <!-- surface -->
+  <rect x="0" y="0" width="1200" height="630" fill="#fcfcfb"/>
+
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <!-- title -->
+    <text x="80" y="92" font-size="50" font-weight="700" fill="#1f1e1c">CoRL 2026 Reading List</text>
+    <text x="80" y="136" font-size="24" fill="#52514e">RL fine-tuning · World models · VLAs · Human video · Imitation</text>
+
+    <!-- funnel stages: width proportional to count (687 = 700px) -->
+    <rect x="80" y="200" width="700" height="70" rx="4" fill="#86b6ef"/>
+    <rect x="80" y="292" width="102.9" height="70" rx="4" fill="#1c5cab"/>
+
+    <text x="820" y="248" fill="#1f1e1c"><tspan font-size="36" font-weight="700">687</tspan><tspan dx="14" font-size="22" fill="#52514e">accepted papers</tspan></text>
+    <text x="820" y="340" fill="#1f1e1c"><tspan font-size="36" font-weight="700">101</tspan><tspan dx="14" font-size="22" fill="#52514e">on the reading list</tspan></text>
+
+    <!-- expansion of the 100 into priority tiers -->
+    <path d="M80,362 L182.9,362 L780,440 L80,440 Z" fill="#eceae4"/>
+
+    <rect x="80" y="440" width="179.2" height="90" rx="4" fill="#0d366b"/>
+    <rect x="261.2" y="440" width="310.1" height="90" rx="4" fill="#256abf"/>
+    <rect x="573.3" y="440" width="206.7" height="90" rx="4" fill="#86b6ef"/>
+
+    <g text-anchor="middle">
+      <text x="169.6" y="481" font-size="32" font-weight="700" fill="#ffffff">26</text>
+      <text x="169.6" y="510" font-size="18" fill="#ffffff">must read</text>
+      <text x="416.3" y="481" font-size="32" font-weight="700" fill="#ffffff">45</text>
+      <text x="416.3" y="510" font-size="18" fill="#ffffff">should read</text>
+      <text x="676.7" y="481" font-size="32" font-weight="700" fill="#1f1e1c">30</text>
+      <text x="676.7" y="510" font-size="18" fill="#1f1e1c">nice to read</text>
+    </g>
+    <text x="820" y="492" font-size="22" fill="#52514e">by priority</text>
+
+    <!-- footer -->
+    <text x="80" y="592" font-size="19" fill="#72716c">Ranked from the abstracts with a model of my research interests</text>
+  </g>
+</svg>
