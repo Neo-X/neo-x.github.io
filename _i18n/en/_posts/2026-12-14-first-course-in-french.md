@@ -89,5 +89,5 @@ Je compte continuer à enseigner en français, et je partagerai très bientôt l
 
 {{URL}}
 
-#Teaching #Enseignement #DataScience #UdeM #Mila
+#Teaching #Enseignement #DataScience #UdeM #Mila #HigherEducation #Montreal #Bilingual #LanguageLearning #Français #MachineLearning #AI #DIRO
 {% endcomment %}

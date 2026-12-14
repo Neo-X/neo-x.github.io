@@ -28,6 +28,7 @@ Usage:
     bin/social-post check                 # test each platform's login without posting
     bin/social-post comment <post.md> "text" [--only bluesky,linkedin] [--yes]
                                           # reply under the already-posted links in the post's `social:` front matter
+    bin/social-post edit <post.md> [--only linkedin] [--yes]   # replace a posted LinkedIn text with the current draft
 
 `standalone` posts drafts that are not tied to a blog post (e.g. an event announcement), with an
 image attached to the post itself and optional replies threaded under it on X and Bluesky:
@@ -646,6 +647,55 @@ def linkedin_comment(creds, link, text):
 COMMENTERS = {"bluesky": bsky_comment, "linkedin": linkedin_comment}
 
 
+def linkedin_edit(creds, link, text):
+    """ Replace the text (commentary) of a posted LinkedIn link; the link card stays. """
+    c, headers = linkedin_creds(creds)
+    urn = re.search(r"(urn:li:\w+:\d+)", link).group(1)
+    r = requests.post(f"https://api.linkedin.com/rest/posts/{urllib.parse.quote(urn, safe='')}",
+                      headers={**headers, "X-RestLi-Method": "PARTIAL_UPDATE"},
+                      json={"patch": {"$set": {"commentary": linkedin_text(text)}}})
+    if r.status_code not in (200, 204):
+        sys.exit(f"LinkedIn edit failed ({r.status_code}): {r.text}")
+    return link
+
+
+EDITORS = {"linkedin": linkedin_edit}
+
+
+def main_edit(argv):
+    ap = argparse.ArgumentParser(prog="social-post edit",
+                                 description="Replace the text of already-posted links with the post's current drafts.")
+    ap.add_argument("post", type=Path)
+    ap.add_argument("--only", help="comma-separated subset of: " + ",".join(EDITORS))
+    ap.add_argument("--yes", action="store_true", help="skip the per-platform confirmation")
+    args = ap.parse_args(argv)
+    path = args.post.resolve()
+    text, front = load_post(path)
+    drafts = parse_drafts(text, post_url(path, site_config()), path)
+    links = front.get("social") or {}
+    creds = load_creds()
+    for p in (args.only.split(",") if args.only else list(EDITORS)):
+        if p not in EDITORS:
+            print(f"[{p}] editing is not supported (X and Bluesky posts cannot be edited)")
+            continue
+        if p not in links:
+            print(f"[{p}] not posted yet (no social.{p} link)")
+            continue
+        if p not in drafts:
+            print(f"[{p}] no draft found")
+            continue
+        new = drafts[p][0]
+        n = length(p, new)
+        if n > LIMITS[p]:
+            sys.exit(f"[{p}] draft too long: {n}/{LIMITS[p]}")
+        print(f"\n[{p}] {links[p]}\n" + "\n".join("    " + l for l in new.splitlines()))
+        if not args.yes and input(f"\nReplace the text of {links[p]}? [y/N] ").strip().lower() != "y":
+            continue
+        print(f"[{p}] edited: {EDITORS[p](creds, links[p], new)}")
+
+
+
+
 def main_comment(argv):
     ap = argparse.ArgumentParser(prog="social-post comment",
                                  description="Comment under a post's already-posted social links.")
@@ -690,6 +740,8 @@ def main():
         return main_standalone(sys.argv[2:])
     if sys.argv[1:2] == ["comment"]:
         return main_comment(sys.argv[2:])
+    if sys.argv[1:2] == ["edit"]:
+        return main_edit(sys.argv[2:])
 
     ap = argparse.ArgumentParser(description="Post a blog post's social drafts.")
     ap.add_argument("post", type=Path)
