@@ -8,7 +8,7 @@
 # For technical reasons, this file is *NOT* reloaded automatically when you use
 # 'bundle exec jekyll serve'. If you change this file, please restart the server process.
 
-exclude: [bibble, README.md, Makefile, screenshot.png]
+exclude: [bibble, README.md, Makefile, screenshot.png, bin, CLAUDE.md, deploy.sh, compress_bios.sh, posts_drafts]
 
 # colorize code snippets with the pygments module
 highlighter: rouge
